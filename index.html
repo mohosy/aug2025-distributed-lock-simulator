@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distributed Lock Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Distributed Lock Simulator</h1>
+      <p>Model lock contention with Lamport clocks, queued requests, and network-delayed grants.</p>
+    </header>
+
+    <section class="controls">
+      <label>Node
+        <select id="nodeSelect"></select>
+      </label>
+      <button id="requestBtn">Request Lock</button>
+      <button id="releaseBtn">Release Lock</button>
+      <button id="tickBtn">Tick Network</button>
+      <button id="burstBtn">Random Burst</button>
+      <button id="autoBtn">Start Auto</button>
+      <button id="resetBtn" class="danger">Reset</button>
+    </section>
+
+    <section class="layout">
+      <div class="cluster" id="clusterGrid"></div>
+
+      <aside class="panel">
+        <h2>System Metrics</h2>
+        <div class="stats">
+          <article><span>Global Clock</span><strong id="clockStat">0</strong></article>
+          <article><span>Queue Length</span><strong id="queueStat">0</strong></article>
+          <article><span>Messages In-Flight</span><strong id="flightStat">0</strong></article>
+          <article><span>Current Owner</span><strong id="ownerStat">none</strong></article>
+        </div>
+
+        <h2>Request Queue</h2>
+        <pre id="queueView">(empty)</pre>
+
+        <h2>Event Log</h2>
+        <ul id="logList" class="log-list"></ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
